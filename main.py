@@ -1,12 +1,8 @@
-import os
-import sys
-from bisect import bisect_left
-
-entry, = os.scandir('/input')
-sys.stdout = open('/output/' + entry.name[:-2] + 'out', 'w')
-for line in open(entry).read().splitlines()[2::2]:
-    tails = []
-    for item in map(int, line.split()):
-        i = bisect_left(tails, item)
-        tails[i:i + 1] = item,
-    print(len(tails))
+import os, bisect
+name, = os.listdir('/input')
+for line in list(open('/input/' + name))[2::2]:
+    rows = []
+    for value in [int(token) for token in line.split()]:
+        start = bisect.bisect(rows, value - 1)
+        rows[start:start + 1] = value,
+    print(len(rows), file=open('/output/' + name[:-2] + 'out', 'a'))
